@@ -35,9 +35,9 @@ jobs:
           python -m pip install -r automation/python/requirements.txt
           python -m pip install pytest bandit pip-audit
 
-      - name: Run automated tests
+      - name: Run unit tests
         env:
-          PYTHONPATH: automation/python:automation/docker
+          PYTHONPATH: automation/python:automation/docker:automation/application
         run: python -m pytest tests/ -v
 
       - name: Bandit security scanning
