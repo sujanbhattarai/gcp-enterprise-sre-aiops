@@ -1,0 +1,11 @@
+[
+    {"application": "Order API", "error": "HTTP 503", "dependency": "database", "severity": "CRITICAL"},
+    {"application": "Order API", "error": "HTTP 503", "dependency": "database", "severity": "CRITICAL"},
+    {"application": "Order API", "error": "HTTP 503", "dependency": "database", "severity": "CRITICAL"},
+    {"application": "Payment API", "error": "HTTP 503", "dependency": "database", "severity": "CRITICAL"},
+    {"application": "Payment API", "error": "HTTP 503", "dependency": "database", "severity": "CRITICAL"},
+    {"application": "Inventory API", "error": "HTTP 503", "dependency": "database", "severity": "CRITICAL"},
+    {"application": "Inventory API", "error": "HTTP 503", "dependency": "database", "severity": "CRITICAL"},
+    {"application": "Inventory API", "error": "HTTP 503", "dependency": "database", "severity": "CRITICAL"},
+    {"application": "Shipping API", "error": "HIGH_LATENCY", "dependency": "shipping-backend", "severity": "WARNING"}
+]

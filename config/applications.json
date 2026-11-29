@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Order API",
+        "url": "http://127.0.0.1:8080/health"
+    },
+    {
+        "name": "Payment Service",
+        "url": "http://127.0.0.1:8080/error"
+    },
+    {
+        "name": "Inventory Service",
+        "url": "http://127.0.0.1:8080/unavailable"
+    },
+    {
+        "name": "Shipping API",
+        "url": "http://127.0.0.1:8080/gateway"
+    },
+    {
+        "name": "Customer Service",
+        "url": "http://127.0.0.1:8080/slow"
+    }
+]
