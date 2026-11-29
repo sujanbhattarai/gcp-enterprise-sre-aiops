@@ -2,6 +2,7 @@ import json
 import sys
 import time
 import subprocess
+import tempfile
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -14,7 +15,7 @@ APP_SCRIPT = Path(
     "simulations/application/incident_server.py"
 ).resolve()
 
-LOG_FILE = Path("/tmp/sre-remediation.log")
+
 
 
 def remediate(execute=False):
@@ -50,7 +51,11 @@ def remediate(execute=False):
         report["result"] = "APPLICATION_SCRIPT_MISSING"
         return report
 
-    with LOG_FILE.open("a") as logfile:
+    with tempfile.NamedTemporaryFile(
+        mode="a", prefix="sre-remediation-",
+        suffix=".log", delete=False
+    ) as logfile:
+        report["log_file"] = logfile.name
 
         process = subprocess.Popen(
             [sys.executable, str(APP_SCRIPT)],

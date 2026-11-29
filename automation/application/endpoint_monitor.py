@@ -4,9 +4,15 @@ import time
 import socket
 import urllib.request
 import urllib.error
+from urllib.parse import urlsplit
 
 
 def check_endpoint(url):
+    parsed = urlsplit(url)
+
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        raise ValueError("Only valid HTTP and HTTPS URLs are allowed")
+
     start = time.monotonic()
 
     report = {
@@ -18,7 +24,7 @@ def check_endpoint(url):
     }
 
     try:
-        with urllib.request.urlopen(url, timeout=5) as response:
+        with urllib.request.urlopen(url, timeout=5) as response:  # nosec B310
             report["http_status"] = response.status
             report["status"] = "HEALTHY"
 
